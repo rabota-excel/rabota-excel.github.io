@@ -5,7 +5,7 @@
  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Excel, Word для студентов и бизнеса</title>
-  <meta name="description" content="Формулы, таблицы и диаграммы. Рефераты и лабораторные.">
+  <meta name="description" content="Помощь с Excel и Word: таблицы, формулы, диаграммы, сводные таблицы. Рефераты, лабораторные, контрольные. Автоматизация учёта для бизнеса.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Excel, Word для студентов и бизнеса">
   <meta property="og:description" content="Формулы, таблицы и диаграммы. Рефераты и лабораторные.">
@@ -137,13 +137,19 @@
           <span class="vb-h7k-nav__burger-text vb-h7k-nav__burger-text--close">Закрыть</span>
         </button>
       </div>
-      <script>
+       <script>
         (function(){
           var root = document.getElementById('vb-h7k-nav');
           var btn = document.getElementById('vb-burger');
           if(!root || !btn) return;
           btn.addEventListener('click', function(){
             root.classList.toggle('is-open');
+          });
+          var links = root.querySelectorAll('#vb-h7k-nav-menu a');
+          links.forEach(function(link){
+            link.addEventListener('click', function(){
+              root.classList.remove('is-open');
+            });
           });
         })();
       </script>
