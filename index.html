@@ -364,7 +364,7 @@
         <li class="vb-k3c-serv__tile">
           <span class="vb-k3c-serv__tile-icon"><img src="./assets/img/scroll.png" alt=""></span>
           <h3 class="vb-k3c-serv__tile-title">Оформление в Word</h3>
-          <p class="vb-k3c-serv__tile-text">Оформлю реферат, лабораторную или документ в Word.</p>
+          <p class="vb-k3c-serv__tile-text">Оформлю реферат, курсовую или документ по ГОСТу в Word.</p>
         </li>
       </ul>
       <div class="vb-k3c-serv__notes">
@@ -618,71 +618,168 @@
     </div>
   </section>
 
-  <!-- ================= ФИНАЛЬНАЯ ОБЛОЖКА / КОНТАКТЫ ================= -->
-  <section class="vb-k7x-cover" id="cover">
+  <!-- ================= ОБЛОЖКА / КОНТАКТЫ (копия из contacts.html) ================= -->
+  <div id="rec6780858001" class="r t-rec">
     <style>
       .vb-k7x-cover, .vb-k7x-cover * { box-sizing: border-box; }
+      .vb-k7x-cover input, .vb-k7x-cover textarea, .vb-k7x-cover select { font: inherit; }
       .vb-k7x-cover {
-        position: relative; overflow: hidden; min-height: 90svh; display: flex; align-items: center;
-        padding: 40px 24px; background: #04170E; color: #fff;
+        position: relative; overflow: hidden; min-height: 100svh; display: flex; align-items: center;
+        padding: clamp(16px, 4vh, 44px) clamp(14px, 5vw, 56px);
+        background: #04170E; color: #FFFFFF; font-family: var(--t-text-font);
       }
-      .vb-k7x-cover__bg { position: absolute; inset: 0; background: url('./assets/img/man-pc.jpg') center/cover no-repeat; }
-      .vb-k7x-cover__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,23,14,.86), rgba(4,23,14,.95)); }
-      .vb-k7x-cover__inner { position: relative; z-index: 2; width: 100%; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-      .vb-k7x-cover__badge { align-self: flex-start; padding: 6px 12px; border: 1px solid rgba(124,224,166,.4); border-radius: 999px; color: #8CE7B4; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-      .vb-k7x-cover__title { margin: 0; font-family: var(--t-headline-font); font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.05; font-weight: 700; }
+      .vb-k7x-cover__bg {
+        position: absolute; inset: 0; z-index: 0;
+        background-image: url('./assets/img/excel-word.jpg');
+        background-size: cover; background-position: center; background-repeat: no-repeat;
+      }
+      .vb-k7x-cover__scrim {
+        position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(180deg, rgba(4,23,14,.86) 0%, rgba(4,23,14,.90) 45%, rgba(4,23,14,.95) 100%);
+        opacity: 0.75;
+      }
+      .vb-k7x-cover__inner {
+        position: relative; z-index: 2; width: 100%; max-width: 1040px; margin: 0 auto;
+        display: flex; flex-direction: column; gap: clamp(9px, 1.6vh, 18px);
+      }
+      .vb-k7x-cover__badge {
+        align-self: flex-start; margin: 0; padding: 5px 11px; border: 1px solid rgba(124,224,166,.38);
+        border-radius: 999px; background: rgba(6,44,28,.55); color: #8CE7B4;
+        font-family: var(--t-headline-font); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      }
+      .vb-k7x-cover__title {
+        margin: 0; font-family: var(--t-headline-font); font-size: clamp(29px, 7.4vw, 60px);
+        line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; color: #FFFFFF;
+      }
       .vb-k7x-cover__title strong { color: #5FE0A0; }
-      .vb-k7x-cover__lead { margin: 0; max-width: 62ch; font-size: 1.05rem; line-height: 1.5; color: #D3E9DC; }
-      .vb-k7x-cover__contact { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-      @media (min-width: 700px) { .vb-k7x-cover__contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; } }
-      .vb-k7x-cover__phone { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 15px; background: #107C41; color: #FFFFFF; text-decoration: none; }
-      .vb-k7x-cover__phone-icon { width: 24px; height: 24px; flex: none; }
-      .vb-k7x-cover__phone-text { display: flex; flex-direction: column; }
-      .vb-k7x-cover__phone-label { font-size: 10px; font-weight: 700; text-transform: uppercase; opacity: .9; color: #FFFFFF; }
-      .vb-k7x-cover__phone-number { font-family: var(--t-headline-font); font-size: 1.4rem; font-weight: 700; }
-      .vb-k7x-cover__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .vb-k7x-cover__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 10px 6px; border-radius: 13px; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; text-align: center; }
+      .vb-k7x-cover__lead {
+        margin: 0; max-width: 62ch; font-family: var(--t-text-font); font-size: 18px;
+        line-height: 1.5; color: #D3E9DC;
+      }
+      .vb-k7x-cover__contact { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+      .vb-k7x-cover__phone {
+        display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 9px 16px;
+        border-radius: 15px; background: #107C41; color: #FFFFFF; text-decoration: none; font-size: 15px;
+      }
+      .vb-k7x-cover__phone-icon { flex: none; width: 16px; height: 16px; }
+      .vb-k7x-cover__phone-text { display: flex; flex-direction: column; gap: 1px; }
+      .vb-k7x-cover__phone-label { font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+      .vb-k7x-cover__phone-number { font-family: var(--t-headline-font); font-size: clamp(18px, 5.2vw, 25px); font-weight: 700; line-height: 1.1; }
+      .vb-k7x-cover__chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .vb-k7x-cover__chip {
+        display: flex; flex-direction: column; gap: 3px; padding: 8px 12px;
+        border: 1px solid rgba(255,255,255,.20); border-radius: 13px; background: rgba(255,255,255,.06);
+      }
+      .vb-k7x-cover__chip-label {
+        display: flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; color: #7FE3B0;
+      }
+      .vb-k7x-cover__chip-label svg { width: 12px; height: 12px; flex: none; }
+      .vb-k7x-cover__chip-value { font-size: clamp(12.5px, 3.3vw, 14.5px); font-weight: 600; color: #EAF6EE; line-height: 1.25; }
+      .vb-k7x-cover__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .vb-k7x-cover__link {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        min-height: 56px; padding: 8px 4px; border-radius: 13px; color: #FFFFFF; text-decoration: none;
+        font-family: var(--t-text-font); font-size: 12px; font-weight: 700; text-align: center;
+      }
       .vb-k7x-cover__link svg { width: 19px; height: 19px; }
-      .vb-k7x-cover__link--max { background: #5B4CE8; }
-      .vb-k7x-cover__link--tg { background: #1C86C4; }
-      .vb-k7x-cover__link--wa { background: #0F8A4D; }
+      .vb-k7x-cover__link--max  { background: #5B4CE8; }
+      .vb-k7x-cover__link--tg   { background: #1C86C4; }
+      .vb-k7x-cover__link--wa   { background: #0F8A4D; }
       .vb-k7x-cover__link--mail { background: #D93025; }
-      .vb-k7x-cover__link--web { background: #107C41; }
-      .vb-k7x-cover__link--av { background: #0077C8; }
+      .vb-k7x-cover__link--web  { background: #107C41; }
+      .vb-k7x-cover__link--av   { background: #0077C8; }
+      @media (min-width: 700px) {
+        .vb-k7x-cover__contact { display: grid; grid-template-columns: minmax(300px, 1fr) 1fr; gap: 10px; align-items: stretch; }
+        .vb-k7x-cover__links { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+        .vb-k7x-cover__link { flex-direction: row; font-size: 13px; min-height: 62px; }
+        .vb-k7x-cover__link svg { width: 21px; height: 21px; }
+      }
     </style>
-    <div class="vb-k7x-cover__bg"></div>
-    <div class="vb-k7x-cover__scrim"></div>
-    <div class="vb-k7x-cover__inner">
-      <p class="vb-k7x-cover__badge">Владимир, 15+ лет в Excel</p>
-      <h2 class="vb-k7x-cover__title"><strong>Excel, Word</strong> для работы и учёбы</h2>
-      <p class="vb-k7x-cover__lead">Формулы, таблицы, диаграммы. Составлю и оформлю документы в Word. Помогаю студентам с заданиями, бизнесу — с расчётами. Пишите — отвечу за 5 минут. Консультация — бесплатно.</p>
-      <div class="vb-k7x-cover__contact">
-        <a class="vb-k7x-cover__phone" href="tel:+79196552009">
-          <svg class="vb-k7x-cover__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 1.7H6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg>
-          <span class="vb-k7x-cover__phone-text">
-            <span class="vb-k7x-cover__phone-label">Позвонить / Перевести</span>
-            <span class="vb-k7x-cover__phone-number">+7 (919) 655-2009</span>
-          </span>
-        </a>
-        <div class="vb-k7x-cover__links">
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--max" href="https://max.ru/u/f9LHodD0cOI7zDBqRcWAr_VNQPOdlshFfiD-mq9vNzRJ-HjgdWqeEj7O3CQ" target="_blank" rel="noopener">Макс</a>
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--tg" href="https://t.me/obrvladimir" target="_blank" rel="noopener">Телеграм</a>
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--wa" href="https://wa.me/79196552009" target="_blank" rel="noopener">Вотсап</a>
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--mail" href="mailto:rabotana5@internet.ru">Почта</a>
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--web" href="contacts.html">Контакты</a>
-          <a class="vb-k7x-cover__link vb-k7x-cover__link--av" href="https://www.avito.ru/moskva/predlozheniya_uslug/excel_google_word_2850764484" target="_blank" rel="noopener">Авито</a>
+    <section class="vb-k7x-cover" id="cover" aria-labelledby="k7x-title">
+      <div class="vb-k7x-cover__bg" aria-hidden="true"></div>
+      <div class="vb-k7x-cover__scrim" aria-hidden="true"></div>
+      <div class="vb-k7x-cover__inner">
+        <p class="vb-k7x-cover__badge">Владимир, 15+ лет в Excel</p>
+        <h2 class="vb-k7x-cover__title" id="k7x-title"><strong>Excel, Word</strong> сделаю за час</h2>
+        <p class="vb-k7x-cover__lead">Формулы, таблицы, диаграммы. Составлю и оформлю документы в Word. Помогаю студентам с заданиями, бизнесу — с расчётами. Пишите — отвечу за 5 минут. Консультация — бесплатно.</p>
+        <div class="vb-k7x-cover__contact">
+          <a class="vb-k7x-cover__phone" href="tel:+79196552009">
+            <svg class="vb-k7x-cover__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 1.7H6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+            </svg>
+            <span class="vb-k7x-cover__phone-text">
+              <span class="vb-k7x-cover__phone-label">Позвонить/ Перевести по № телефона</span>
+              <span class="vb-k7x-cover__phone-number">+7(919)655-2009</span>
+            </span>
+          </a>
+          <div class="vb-k7x-cover__chips">
+            <div class="vb-k7x-cover__chip">
+              <span class="vb-k7x-cover__chip-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>
+                Как работаю
+              </span>
+              <span class="vb-k7x-cover__chip-value">Пн–Вс, 8:00–22:00</span>
+            </div>
+            <div class="vb-k7x-cover__chip">
+              <span class="vb-k7x-cover__chip-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.7 5.7 3.7 9S14.5 18.3 12 21c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/></svg>
+                Где работаю
+              </span>
+              <span class="vb-k7x-cover__chip-value">Во всех городах, онлайн</span>
+            </div>
+          </div>
         </div>
+        <nav class="vb-k7x-cover__links" aria-label="Способы связи">
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--max" href="https://max.ru/u/f9LHodD0cOI7zDBqRcWAr_VNQPOdlshFfiD-mq9vNzRJ-HjgdWqeEj7O3CQ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.6c-5 0-8.4 3.3-8.4 7.6 0 2.4 1.1 4.5 3 5.9v3.3l3.2-1.8c.7.1 1.5.2 2.2.2 5 0 8.4-3.3 8.4-7.6S17 3.6 12 3.6z"/></svg>
+            Макс
+          </a>
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--tg" href="https://t.me/obrvladimir" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.5 3.2 2.9 10.4c-.7.3-.7 1.3.1 1.5l4.6 1.4 1.8 5.3c.2.6 1 .8 1.5.3l2.4-2.4 4.5 3.3c.5.4 1.3.1 1.5-.6l3-14.4c.2-.8-.6-1.5-1.3-1.6z"/></svg>
+            Телеграм
+          </a>
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--wa" href="https://wa.me/79196552009" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.3l-4.3 1.2 1.2-4.2A8.4 8.4 0 1 1 20.4 11.7z"/></svg>
+            Вотсап
+          </a>
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--mail" href="mailto:rabotana5@internet.ru">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.6" y="5" width="18.8" height="14" rx="2.6"/><path d="m3.6 7.4 7.3 5.1c.6.4 1.4.4 2 0l7.3-5.1"/></svg>
+            Почта
+          </a>
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--web" href="./index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.7 5.7 3.7 9S14.5 18.3 12 21c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/></svg>
+            На главную
+          </a>
+          <a class="vb-k7x-cover__link vb-k7x-cover__link--av" href="https://www.avito.ru/brands/i99766788/all/predlozheniya_uslug?src=search_seller_info&amp;sellerId=85f61be2b2443cf5719eb71341868c20" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.4 12.6 12 21a2 2 0 0 1-2.8 0l-6-6A2 2 0 0 1 2.6 13.7V5.1a2 2 0 0 1 2-2h8.6a2 2 0 0 1 1.4.6l5.8 5.8a2 2 0 0 1 0 2.8z"/></svg>
+            Авито
+          </a>
+        </nav>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-</div>
-
-  <!-- Tilda JS -->
-  <script src="./assets/js/tilda-scripts-3.0.min.js" charset="utf-8" defer></script>
-  <script src="./assets/js/tilda-blocks-page466976809.min.js" charset="utf-8" defer></script>
-  <script src="./assets/js/tilda-lazyload-1.0.min.js" charset="utf-8" defer></script>
-  <script src="./assets/js/tilda-events-1.0.min.js" charset="utf-8" defer></script>
-  <script src="./assets/js/tilda-fallback-1.0.min.js" charset="utf-8" defer></script>
-</body>
-</html>
+  <!-- ================= ПОДВАЛ (как в contacts.html) ================= -->
+  <section id="footer" class="vb-f7t" aria-label="Подвал сайта">
+    <style>
+      .vb-f7t, .vb-f7t * { box-sizing: border-box; }
+      .vb-f7t {
+        --f7t-bg: #101512; --f7t-ink: #e9ece7; --f7t-soft: #99a29a; --f7t-line: rgba(233,236,231,0.14); --f7t-accent: #37c07c;
+        background-color: var(--f7t-bg);
+        background-image: linear-gradient(to right, rgba(233,236,231,0.045) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(233,236,231,0.045) 1px, transparent 1px);
+        background-size: 88px 88px; color: var(--f7t-ink); font-family: var(--t-text-font);
+        padding: clamp(34px, 6vw, 56px) clamp(18px, 6vw, 64px); border-top: 1px solid var(--f7t-line);
+      }
+      .vb-f7t__inner {
+        max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: space-between; gap: 16px 28px;
+      }
+      .vb-f7t__copy { margin: 0; font-size: 0.875rem; color: var(--f7t-soft); }
+      .vb-f7t__mark { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+      .vb-f7t__mark-cell { display: grid; grid-template-columns: repeat(2, 6px); grid-template-rows: repeat(2, 6px); gap: 2px; }
+      .vb-f7t__mark-cell i { display: block; width: 6px; height: 6px; background: rgba(233,236,231,0.28); }
+      .vb-f7t__mark-cell i:first-child { background: var(--f7t-accent); }
+      .vb-f7t__status {
+        display: inline-flex; align-items: center; gap: 7px
