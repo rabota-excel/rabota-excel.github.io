@@ -782,4 +782,30 @@
       .vb-f7t__mark-cell i { display: block; width: 6px; height: 6px; background: rgba(233,236,231,0.28); }
       .vb-f7t__mark-cell i:first-child { background: var(--f7t-accent); }
       .vb-f7t__status {
-        display: inline-flex; align-items: center; gap: 7px
+        display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px;
+        border: 1px solid var(--f7t-line); font-size: 0.8rem; color: var(--f7t-ink); white-space: nowrap;
+      }
+      .vb-f7t__status i { width: 6px; height: 6px; background: var(--f7t-accent); border-radius: 50%; }
+      @media (max-width: 700px) { .vb-f7t__inner { flex-direction: column; align-items: flex-start; } }
+    </style>
+    <div class="vb-f7t__inner">
+      <p class="vb-f7t__copy">© 2026 · Excel, Word</p>
+      <span class="vb-f7t__mark">
+        <span class="vb-f7t__mark-cell" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Есть вопросы? Спрашивайте
+      </span>
+      <span class="vb-f7t__status"><i></i> Я на связи</span>
+    </div>
+  </section>
+
+</div>
+
+  <!-- Tilda JS -->
+  <script src="./assets/js/tilda-scripts-3.0.min.js" charset="utf-8" defer></script>
+  <script src="./assets/js/tilda-blocks-page466976809.min.js" charset="utf-8" defer></script>
+  <script src="./assets/js/tilda-lazyload-1.0.min.js" charset="utf-8" defer></script>
+  <script src="./assets/js/tilda-events-1.0.min.js" charset="utf-8" defer></script>
+  <script src="./assets/js/tilda-fallback-1.0.min.js" charset="utf-8" defer></script>
+</body>
+</html>
+
